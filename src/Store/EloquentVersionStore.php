@@ -239,9 +239,9 @@ class EloquentVersionStore implements VersionStore
      * caller's original exception, which the caller rethrows after this returns.
      *
      * @param  array<string, mixed>  $attributes  the pre-call attribute set (the caller's edits included)
-     * @param  array<string, mixed>  $original    the pre-call DB-synced original baseline
-     * @return bool  true if the instance was reset to its pre-call state; false if the reset itself threw
-     *               (state NOT guaranteed) — the unique-retry caller must NOT retry on a polluted instance.
+     * @param  array<string, mixed>  $original  the pre-call DB-synced original baseline
+     * @return bool true if the instance was reset to its pre-call state; false if the reset itself threw
+     *              (state NOT guaranteed) — the unique-retry caller must NOT retry on a polluted instance.
      */
     private function discardRefusedWrite(Model $model, array $attributes, array $original): bool
     {
